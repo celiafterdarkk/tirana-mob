@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0c0b0b">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<title>Tirana Mob — Bulevardi i Vërtetë</title>
+<link rel="stylesheet" href="css/style.css">
+<script src="js/icons.js"></script>
+</head>
+<body data-mode="city">
+
+<div id="app">
+
+  <header id="hud">
+    <div class="hud-top">
+      <button class="crest-btn" data-act="openStory" aria-label="Historia">
+        <span class="crest-mark">
+          <svg viewBox="0 0 48 48" aria-hidden="true">
+            <path d="M24 3.5 41 9v14c0 9.7-6.9 17-17 21.5C13.9 40 7 32.7 7 23V9z" fill="#2a1114" stroke="#d9a83f" stroke-opacity=".55" stroke-width="1.4"/>
+            <path d="m24 12 3.1 6.4 7 .9-5.1 4.9 1.3 7-6.3-3.4-6.3 3.4 1.3-7-5.1-4.9 7-.9z" fill="#d9a83f"/>
+          </svg>
+        </span>
+      </button>
+
+      <div class="id-block">
+        <div class="id-line">
+          <b id="hudTitle">Fisi i Bulevardit</b>
+          <span class="chip-lvl">Nv <b id="hudLv">1</b></span>
+        </div>
+        <div class="xp-track"><i id="hudXp"></i></div>
+        <div class="id-meta"><span id="hudInfl">0 ndikim</span><span class="dot"></span><span id="hudStage">Qetësi</span></div>
+      </div>
+
+      <div class="hud-tools">
+        <button class="tool" data-act="openMailbox" aria-label="Posta"><span data-ic="mail"></span><i class="badge" id="badgeMail"></i></button>
+        <button class="tool" data-act="openInventory" aria-label="Çanta"><span data-ic="bag"></span></button>
+        <button class="tool" data-act="openTasks" aria-label="Misionet"><span data-ic="tasks"></span><i class="badge" id="badgeTasks"></i></button>
+        <button class="tool" data-act="openEvents" aria-label="Evenimentet"><span data-ic="sparkles"></span><i class="badge" id="badgeEvents"></i></button>
+        <button class="tool" data-act="openSettings" aria-label="Cilësimet"><span data-ic="gear"></span></button>
+      </div>
+    </div>
+
+    <div class="hud-res" id="resRow"></div>
+
+    <div class="hud-vitals">
+      <div class="vital" title="Staminë fushate"><span data-ic="bolt"></span><b id="hudStamina">30</b><i class="mini"><em id="hudStaminaBar"></em></i></div>
+      <div class="vital" title="Energji kokash"><span data-ic="battery"></span><b id="hudEnergy">60</b><i class="mini"><em id="hudEnergyBar"></em></i></div>
+      <div class="vital" title="Besa — mbrojtja e rezidencës"><span data-ic="shield"></span><b id="hudShield">—</b></div>
+      <button class="vital heat" data-act="openPolitics" title="Trysnia e policisë">
+        <span data-ic="badge"></span><b id="hudHeat">0</b><i class="mini"><em id="hudHeatBar"></em></i>
+      </button>
+      <button class="vital login" data-act="openLogin" id="loginChip" title="Ditari i hyrjes">
+        <span data-ic="calendar"></span><b id="hudLogin">!</b>
+      </button>
+    </div>
+  </header>
+
+  <div id="statusbar">
+    <div id="queues" class="queues"></div>
+    <button id="storyChip" class="story-chip" data-act="openStory">
+      <span class="sc-no" id="scNo">1</span>
+      <span class="sc-tx"><b id="scName">Kthimi</b><small id="scGoal">Objektivi</small></span>
+      <span class="sc-go" data-ic="chevron"></span>
+    </button>
+  </div>
+
+  <main id="stage">
+    <canvas id="cv"></canvas>
+  </main>
+
+  <div id="actionbar">
+    <div id="directive" class="directive"></div>
+    <button id="mapTools" class="map-tools" data-act="openTargets"><span data-ic="tasks"></span> Objektivat</button>
+    <button id="claimAll" class="claim" data-act="claimAllBtn" aria-label="Mblidh prodhimin">
+      <span class="claim-ic" data-ic="cash"></span>
+      <span class="claim-tx">Mblidh</span>
+    </button>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <nav id="nav">
+    <button class="nav-btn on" data-nav="city"><span data-ic="city"></span>Qyteti</button>
+    <button class="nav-btn" data-nav="crew"><span data-ic="crew"></span>Ekipi</button>
+    <button class="nav-btn" data-nav="campaign"><span data-ic="flag"></span>Fushata</button>
+    <button class="nav-btn" data-nav="story"><span data-ic="book"></span>Histori</button>
+    <button class="nav-btn" data-nav="map"><span data-ic="map"></span>Harta</button>
+    <button class="nav-btn" data-nav="faction"><span data-ic="handshake"></span>Fisi</button>
+  </nav>
+
+  <div id="scrim"></div>
+  <section id="sheet" aria-label="Paneli">
+    <div id="sheetHead" class="sheet-head"></div>
+    <div id="sheetBody"></div>
+  </section>
+
+  <div id="modal" aria-label="Dritare"><div id="modalCard"></div></div>
+</div>
+
+<script src="js/data.js"></script>
+<script src="js/story.js"></script>
+<script src="js/render.js"></script>
+<script src="js/game.js"></script>
+<script src="js/ui.js"></script>
+</body>
+</html>
